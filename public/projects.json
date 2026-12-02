@@ -1,0 +1,29 @@
+[
+  {
+    "id": "phishing-detection",
+    "title": "Phishing Detection Chrome Extension",
+    "description": "A browser extension that uses the VirusTotal API to help identify suspicious links before they become a problem.",
+    "category": "Security",
+    "tags": ["Chrome Extension", "VirusTotal API", "Web Security"],
+    "image": "https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=1200&q=80",
+    "url": "https://www.linkedin.com/posts/jimishravat_freelanceproject-chromeextension-websecurity-activity-7332832502161498112-EPUw?utm_source=share&utm_medium=member_desktop&rcm=ACoAAC2Jey0BVDxxuvssNOApHcZDljPm3V2KrUM"
+  },
+  {
+    "id": "blue-sync-softwares",
+    "title": "Blue Sync Softwares",
+    "description": "A responsive, visually engaging website designed and developed from scratch for a client.",
+    "category": "Web Development",
+    "tags": ["React", "Responsive Design", "Client Work"],
+    "image": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+    "url": "http://bluesyncsoftwares.com/"
+  },
+  {
+    "id": "network-threat-detection",
+    "title": "Real-Time Network Threat Detection",
+    "description": "A proactive monitoring solution designed to detect DDoS attacks and suspicious network activity in real time.",
+    "category": "Cybersecurity",
+    "tags": ["Real Time", "DDoS Protection", "Monitoring"],
+    "image": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
+    "url": "https://www.linkedin.com/posts/jimishravat_freelanceproject-chromeextension-websecurity-activity-7332832502161498112-EPUw?utm_source=share&utm_medium=member_desktop&rcm=ACoAAC2Jey0BVDxxuvssNOApHcZDljPm3V2KrUM"
+  }
+]

@@ -88,6 +88,9 @@ function Header() {
               </a>
             </li>
           )}
+          <li>
+            <Link to="/projects">Projects</Link>
+          </li>
           {viewAchievement && (
             <li>
               <a

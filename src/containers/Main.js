@@ -6,6 +6,7 @@ import Skills from "./skills/Skills";
 import StackProgress from "./skillProgress/skillProgress";
 import WorkExperience from "./workExperience/WorkExperience";
 import Projects from "./projects/Projects";
+import ProjectsHome from "./projects/ProjectsHome";
 import StartupProject from "./StartupProjects/StartupProject";
 import Achievement from "./achievement/Achievement";
 import Blogs from "./blogs/Blogs";
@@ -104,6 +105,9 @@ const Main = () => {
                   <BlogRouteTransition>
                     <BlogHome />
                   </BlogRouteTransition>
+                </Route>
+                <Route exact path="/projects">
+                  <ProjectsHome />
                 </Route>
                 <Route exact path="/unauthorized">
                   <HelperPage page="unauthorized" />

@@ -1,0 +1,159 @@
+@import "../../_globalColor";
+
+.projects-home {
+  min-height: calc(100vh - 100px);
+  padding: 5rem 7% 6rem;
+  background: $lightBackground1;
+}
+
+.projects-home-dark {
+  background: $darkBackground;
+}
+
+.projects-home-intro {
+  max-width: 720px;
+  margin: 0 auto 4rem;
+  text-align: center;
+}
+
+.projects-home-kicker {
+  margin-bottom: 1rem;
+  color: $buttonColor;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.projects-home-intro h1 {
+  margin: 0 0 1rem;
+  color: $titleColor;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.projects-home-intro p:last-child {
+  margin: 0;
+  color: $cardSubtitle;
+  font-size: 1.15rem;
+  line-height: 1.7;
+}
+
+.projects-home-dark .projects-home-intro h1,
+.projects-home-dark .project-option-content h2 {
+  color: $textColorDark;
+}
+
+.projects-home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  max-width: 1240px;
+  margin: 0 auto;
+}
+
+.project-option {
+  overflow: hidden;
+  border: 1px solid $lightBorder1;
+  border-radius: 14px;
+  background: $lightBackground2;
+  box-shadow: $lightBoxShadowDark 0 10px 30px -15px;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-option:hover,
+.project-option:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: $lightBoxShadowDark 0 20px 35px -12px;
+  outline: none;
+}
+
+.project-option-dark {
+  background: $darkBackground;
+  border-color: $lightBorder1;
+  box-shadow: 0 10px 30px -15px $darkBoxShadow;
+}
+
+.project-option-image {
+  position: relative;
+  height: 190px;
+  overflow: hidden;
+  background: linear-gradient(135deg, $buttonColor, $darkBoxShadow2);
+}
+
+.project-option-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.86;
+}
+
+.project-option-category {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.62);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.project-option-content {
+  padding: 1.5rem;
+}
+
+.project-option-content h2 {
+  margin: 0 0 0.75rem;
+  color: $titleColor;
+  font-size: 1.45rem;
+}
+
+.project-option-content p {
+  min-height: 4.8rem;
+  margin: 0 0 1.25rem;
+  color: $cardSubtitle;
+  line-height: 1.6;
+}
+
+.project-option-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1.25rem;
+}
+
+.project-option-tags span {
+  padding: 0.3rem 0.55rem;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.08);
+  color: $cardSubtitle;
+  font-size: 0.72rem;
+}
+
+.project-option-dark .project-option-tags span {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.project-option-link {
+  color: $buttonColor;
+  font-weight: 700;
+}
+
+.projects-message {
+  margin: 2rem auto;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .projects-home {
+    padding: 3.5rem 5% 4rem;
+  }
+
+  .projects-home-intro {
+    margin-bottom: 2.5rem;
+  }
+}
