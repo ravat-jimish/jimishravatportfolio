@@ -1,5 +1,23 @@
 [
   {
+    "id": "tenantboard",
+    "title": "TenantBoard — Property Management Workspace",
+    "description": "A focused workspace for organizing rental properties, tenant relationships, and day-to-day housing operations in one place.",
+    "category": "Property Management",
+    "tags": ["SaaS", "Tenant Management", "Real Estate Tech"],
+    "image": "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=1200&q=80",
+    "url": "https://app.jimishravat.in/projects/tenantboard"
+  },
+  {
+    "id": "gst-ledger",
+    "title": "GST Ledger — Tax & Finance Tracker",
+    "description": "A streamlined ledger for recording transactions, understanding GST movement, and keeping essential business finance data organized.",
+    "category": "Fintech & Accounting",
+    "tags": ["GST", "Accounting", "Financial Reporting"],
+    "image": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&w=1200&q=80",
+    "url": "https://app.jimishravat.in/projects/gstledger"
+  },
+  {
     "id": "phishing-detection",
     "title": "Phishing Detection Chrome Extension",
     "description": "A browser extension that uses the VirusTotal API to help identify suspicious links before they become a problem.",
