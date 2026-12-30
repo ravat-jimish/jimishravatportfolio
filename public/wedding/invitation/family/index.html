@@ -83,7 +83,7 @@ const fields=[
  ['wording','greeting','સંબોધન','સ્નેહી શ્રી'],
  ['wording','intro','આમંત્રણની શરૂઆત','સહર્ષ જણાવવાનું કે, અમારા કુળદેવીશ્રીની અસીમ કૃપાથી અમારાં લાડકવાયાં'],
  ['wording','couple','વર અને કન્યાનાં નામ','કૃતિ & જીમીષ','જીમીષ & કૃતિ'],
- ['wording','invitation','નામ પછીનું લખાણ','ની સગાઈના શુભ પ્રસંગે આપ સર્વેને પધારવા અમારું ભાવભર્યું નિમંત્રણ છે.'],
+ ['wording','invitation','નામ પછીનું લખાણ','ની સગાઈના શુભ પ્રસંગે આપ સર્વેને પધારવા અમારું ભાવભર્યું નિમંત્રણ.'],
  ['wording','tag','હૅશટૅગ','#harJiKrmain']
 ];
 for(const [group,id,title,initial,extra] of fields){
@@ -150,6 +150,7 @@ if(saved.shared?.daughter==='(D/o પ્રવિણાબેન અને અ�
 if(saved.shared?.son==='(હિનાબેન તથા હરિશકુમાર રાવતના સુપુત્ર)')delete saved.shared.son;
 if(saved.shared?.daughter==='(પ્રવિણાબેન તથા અશોકભાઈ ચૌહાણની સુપુત્રી)')delete saved.shared.daughter;
 if(saved.shared?.intro==='સહર્ષ જણાવવાનું કે, અમારાં લાડકવાયાં')delete saved.shared.intro;
+if(saved.shared?.invitation==='ની સગાઈના શુભ પ્રસંગે આપ સર્વેને પધારવા અમારું ભાવભર્યું નિમંત્રણ છે.')delete saved.shared.invitation;
 const perSide=(group,id)=>group==='hosts'||id==='couple';
 const v=id=>$(id).value.trim();
 const sideName=()=>v('side')==='bride'?'Bride':'Groom';
@@ -231,11 +232,12 @@ function drawCouple(){
  ctx.fillStyle='#a06b22';
  ctx.fillText('&',start+(widths[0]+50)*scale,504);
 }
+const messageSize=25;
 function render(name){
  ctx.drawImage(garden,0,0,1086,1448);
  draw(v('prayer'),273,24,620,34,true,'#8c5a22');
  draw([v('greeting'),name].filter(Boolean).join(' ')+(name?',':''),322,33,725,48,true,wine);
- draw(v('intro').replace(/s+/g,' '),371,26,780,44);
+ draw(v('intro').replace(/s+/g,' '),371,messageSize,780,44);
  const groom=v('side')==='groom';
  const upper=v(groom?'son':'daughter'),lower=v(groom?'daughter':'son');
  drawCouple();
@@ -246,7 +248,7 @@ function render(name){
  const gap=23;
  draw(upper,502-names.actualBoundingBoxAscent-gap-top.actualBoundingBoxDescent,22,735,38);
  draw(lower,502+names.actualBoundingBoxDescent+gap+bottom.actualBoundingBoxAscent,22,735,38);
- draw(v('invitation'),634,26,800,42);
+ draw(v('invitation'),634,messageSize,780,44);
  ctx.drawImage(rings,497,667,92,62);
  draw(v('date'),772,34,730,50,true,wine);
  draw(v('time'),825,30,730,42);
