@@ -235,7 +235,7 @@ function render(name){
  ctx.drawImage(garden,0,0,1086,1448);
  draw(v('prayer'),273,24,620,34,true,'#8c5a22');
  draw([v('greeting'),name].filter(Boolean).join(' ')+(name?',':''),322,33,725,48,true,wine);
- draw(v('intro').replace(/s+/g,' '),371,29,780,44);
+ draw(v('intro').replace(/s+/g,' '),371,26,780,44);
  const groom=v('side')==='groom';
  const upper=v(groom?'son':'daughter'),lower=v(groom?'daughter':'son');
  drawCouple();
