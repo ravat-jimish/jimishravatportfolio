@@ -77,11 +77,13 @@ const fields=[
  ['hosts','grandmother','દાદી','ગં.સ્વ. અનસૂયાબેન મનસુખલાલ રાવત'],
  ['hosts','host1','પ્રથમ નિમંત્રક','શ્રી અશોકભાઈ ઓધવજીભાઈ ચૌહાણ','શ્રી હરિશકુમાર મનસુખલાલ રાવત'],
  ['hosts','host2','બીજા નિમંત્રક','શ્રીમતી પ્રવિણાબેન અશોકભાઈ ચૌહાણ','શ્રીમતી હિનાબેન હરિશકુમાર રાવત'],
+ ['wording','prayer','મંગલાચરણ','ૐ ગણેશાય નમઃ'],
+ ['wording','son','વરનાં માતા-પિતા','(હરિશકુમાર તથા હિનાબેન રાવતના સુપુત્ર)'],
+ ['wording','daughter','કન્યાનાં માતા-પિતા','(અશોકભાઈ તથા પ્રવિણાબેન ચૌહાણની સુપુત્રી)'],
  ['wording','greeting','સંબોધન','સ્નેહી શ્રી'],
- ['wording','intro','આમંત્રણની શરૂઆત','સહર્ષ જણાવવાનું કે, અમારાં લાડકવાયાં'],
+ ['wording','intro','આમંત્રણની શરૂઆત','સહર્ષ જણાવવાનું કે, અમારા કુળદેવીશ્રીની અસીમ કૃપાથી અમારાં લાડકવાયાં'],
  ['wording','couple','વર અને કન્યાનાં નામ','કૃતિ & જીમીષ','જીમીષ & કૃતિ'],
- ['wording','invitation','નામ પછીનું લખાણ','ની સગાઈનો શુભ પ્રસંગ આવી રહ્યો છે.'],
- ['wording','closing','અંતિમ સંદેશ','આપ સૌ પધારી અમારા પ્રસંગને દીપાવો એવું ભાવભર્યું નિમંત્રણ.'],
+ ['wording','invitation','નામ પછીનું લખાણ','ની સગાઈના શુભ પ્રસંગે આપ સર્વેને પધારવા અમારું ભાવભર્યું નિમંત્રણ છે.'],
  ['wording','tag','હૅશટૅગ','#harJiKrmain']
 ];
 for(const [group,id,title,initial,extra] of fields){
@@ -142,6 +144,12 @@ if(saved.shared?.closing==='આપના આગમનથી અમારા આ�
 if(saved.shared?.closing==='આપના આગમનથી અમારા આંગણે આનંદ છલકાશે\nઅને આપના આશીર્વાદથી નવયુગલની નવી સફર મંગળમય બનશે.')delete saved.shared.closing;
 if(saved.shared?.closing==='આપ પધારશો તો સગાઈનો આનંદ બમણો થશે.')delete saved.shared.closing;
 if(saved.shared?.invitation==='ની સગાઈના શુભ પ્રસંગે આપને હાર્દિક આમંત્રણ છે.')delete saved.shared.invitation;
+if(saved.shared?.invitation==='ની સગાઈનો શુભ પ્રસંગ આવી રહ્યો છે.')delete saved.shared.invitation;
+if(saved.shared?.son==='(S/o હિનાબેન અને હરિશકુમાર રાવત)')delete saved.shared.son;
+if(saved.shared?.daughter==='(D/o પ્રવિણાબેન અને અશોકભાઈ ચૌહાણ)')delete saved.shared.daughter;
+if(saved.shared?.son==='(હિનાબેન તથા હરિશકુમાર રાવતના સુપુત્ર)')delete saved.shared.son;
+if(saved.shared?.daughter==='(પ્રવિણાબેન તથા અશોકભાઈ ચૌહાણની સુપુત્રી)')delete saved.shared.daughter;
+if(saved.shared?.intro==='સહર્ષ જણાવવાનું કે, અમારાં લાડકવાયાં')delete saved.shared.intro;
 const perSide=(group,id)=>group==='hosts'||id==='couple';
 const v=id=>$(id).value.trim();
 const sideName=()=>v('side')==='bride'?'Bride':'Groom';
@@ -210,32 +218,41 @@ function hostColumns(){
 function drawCouple(){
  const names=v('couple').split('&').map(name=>name.trim());
  if(names.length!==2||!names.every(Boolean)){
-  draw(v('couple'),488,64,760,90,true,wine);
+  draw(v('couple'),502,64,760,90,true,wine);
   return;
  }
  ctx.font='700 64px Gujarati, system-ui, sans-serif';
  const widths=names.map(name=>ctx.measureText(name).width);
  const scale=Math.min(1,760/(widths[0]+widths[1]+100));
  const start=543-(widths[0]+widths[1]+100)*scale/2;
- draw(names[0],488,64*scale,760,90,true,wine,start+widths[0]*scale/2);
- draw(names[1],488,64*scale,760,90,true,wine,start+(widths[0]+100+widths[1]/2)*scale);
+ draw(names[0],502,64*scale,760,90,true,wine,start+widths[0]*scale/2);
+ draw(names[1],502,64*scale,760,90,true,wine,start+(widths[0]+100+widths[1]/2)*scale);
  ctx.font=56*scale+'px Script';
  ctx.fillStyle='#a06b22';
- ctx.fillText('&',start+(widths[0]+50)*scale,490);
+ ctx.fillText('&',start+(widths[0]+50)*scale,504);
 }
 function render(name){
  ctx.drawImage(garden,0,0,1086,1448);
- draw([v('greeting'),name].filter(Boolean).join(' ')+(name?',':''),295,33,725,55,true,wine);
- draw(v('intro').replace(/s+/g,' '),383,29,780,44);
+ draw(v('prayer'),273,24,620,34,true,'#8c5a22');
+ draw([v('greeting'),name].filter(Boolean).join(' ')+(name?',':''),322,33,725,48,true,wine);
+ draw(v('intro').replace(/s+/g,' '),371,29,780,44);
+ const groom=v('side')==='groom';
+ const upper=v(groom?'son':'daughter'),lower=v(groom?'daughter':'son');
  drawCouple();
- draw(v('invitation'),570,28,760,44);
- ctx.drawImage(rings,480,610);
- draw(v('date'),735,34,730,50,true,wine);
- draw(v('time'),787,30,730,42);
- divider(834);
- draw(v('venue'),888,41,730,58,true,wine);
- draw(v('address'),952,26,690,78);
- draw(v('closing'),1040,27,634,48,false,wine);
+ ctx.font='700 64px Gujarati, system-ui, sans-serif';
+ const names=ctx.measureText(v('couple'));
+ ctx.font='500 22px Gujarati, system-ui, sans-serif';
+ const top=ctx.measureText(upper),bottom=ctx.measureText(lower);
+ const gap=23;
+ draw(upper,502-names.actualBoundingBoxAscent-gap-top.actualBoundingBoxDescent,22,735,38);
+ draw(lower,502+names.actualBoundingBoxDescent+gap+bottom.actualBoundingBoxAscent,22,735,38);
+ draw(v('invitation'),634,26,800,42);
+ ctx.drawImage(rings,497,667,92,62);
+ draw(v('date'),772,34,730,50,true,wine);
+ draw(v('time'),825,30,730,42);
+ divider(873);
+ draw(v('venue'),930,41,730,58,true,wine);
+ draw(v('address'),1005,26,690,78);
  draw(v('tag'),1102,29,470,42,false,wine);
  const columns=hostColumns();
  if(columns.flat().some(Boolean)){
