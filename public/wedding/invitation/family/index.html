@@ -255,21 +255,21 @@ function render(name){
  divider(873);
  draw(v('venue'),930,41,730,58,true,wine);
  draw(v('address'),1005,26,690,78);
- draw(v('tag'),1102,29,470,42,false,wine);
  const columns=hostColumns();
  if(columns.flat().some(Boolean)){
-  draw(v('hostLabel'),1160,27,510,38,true,wine);
+  draw(v('hostLabel'),1099,27,510,38,true,wine);
   if(columns.length===1){
-   draw(columns[0].filter(Boolean).join('\n'),1220,25,510,76);
+   draw(columns[0].filter(Boolean).join('\n'),1161,25,510,76);
   }else{
    ctx.font='500 22px Gujarati, system-ui, sans-serif';
    const widest=Math.max(1,...columns.flat().map(text=>ctx.measureText(text).width));
    const size=22*Math.min(1,268/widest);
    columns.forEach((column,index)=>{
-    column.forEach((text,row)=>draw(text,1192+row*35,size,268,32,false,brown,392+302*index));
+    column.forEach((text,row)=>draw(text,1143+row*35,size,268,32,false,brown,392+302*index));
    });
   }
  }
+ draw(v('tag'),1247,29,470,42,false,wine);
 }
 async function save(batch){
  if(busy)return;
