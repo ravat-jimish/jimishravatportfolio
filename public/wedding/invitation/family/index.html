@@ -263,13 +263,13 @@ function render(name){
   }else{
    ctx.font='500 22px Gujarati, system-ui, sans-serif';
    const widest=Math.max(1,...columns.flat().map(text=>ctx.measureText(text).width));
-   const size=22*Math.min(1,268/widest);
+   const size=22*Math.min(1,306/widest);
    columns.forEach((column,index)=>{
-    column.forEach((text,row)=>draw(text,1143+row*35,size,268,32,false,brown,392+302*index));
+    column.forEach((text,row)=>draw(text,1142+row*35,size,306,34,false,brown,403+307*index));
    });
   }
  }
- draw(v('tag'),1247,29,470,42,false,wine);
+ draw(v('tag'),1224,25,470,38,false,wine);
 }
 async function save(batch){
  if(busy)return;
