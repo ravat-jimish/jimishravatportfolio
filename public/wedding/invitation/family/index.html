@@ -77,6 +77,7 @@ const fields=[
  ['hosts','grandmother','દાદી','ગં.સ્વ. અનસૂયાબેન મનસુખલાલ રાવત'],
  ['hosts','host1','પ્રથમ નિમંત્રક','શ્રી અશોકભાઈ ઓધવજીભાઈ ચૌહાણ','શ્રી હરિશકુમાર મનસુખલાલ રાવત'],
  ['hosts','host2','બીજા નિમંત્રક','શ્રીમતી પ્રવિણાબેન અશોકભાઈ ચૌહાણ','શ્રીમતી હિનાબેન હરિશકુમાર રાવત'],
+ ['hosts','sibling','ભાઈ કે બહેનનું નામ','ચિ. ઉત્સવ અશોકભાઈ ચૌહાણ','કું. માહી હરિશકુમાર રાવત'],
  ['wording','prayer','મંગલાચરણ','ૐ ગણેશાય નમઃ'],
  ['wording','son','વરનાં માતા-પિતા','(હરિશકુમાર તથા હિનાબેન રાવતના સુપુત્ર)'],
  ['wording','daughter','કન્યાનાં માતા-પિતા','(અશોકભાઈ તથા પ્રવિણાબેન ચૌહાણની સુપુત્રી)'],
@@ -151,6 +152,8 @@ if(saved.shared?.son==='(હિનાબેન તથા હરિશકુમ�
 if(saved.shared?.daughter==='(પ્રવિણાબેન તથા અશોકભાઈ ચૌહાણની સુપુત્રી)')delete saved.shared.daughter;
 if(saved.shared?.intro==='સહર્ષ જણાવવાનું કે, અમારાં લાડકવાયાં')delete saved.shared.intro;
 if(saved.shared?.invitation==='ની સગાઈના શુભ પ્રસંગે આપ સર્વેને પધારવા અમારું ભાવભર્યું નિમંત્રણ છે.')delete saved.shared.invitation;
+if(saved.bride?.sibling==='ઉત્સવ અશોકભાઈ ચૌહાણ')delete saved.bride.sibling;
+if(saved.groom?.sibling==='માહી હરિશકુમાર રાવત')delete saved.groom.sibling;
 const perSide=(group,id)=>group==='hosts'||id==='couple';
 const v=id=>$(id).value.trim();
 const sideName=()=>v('side')==='bride'?'Bride':'Groom';
@@ -183,7 +186,7 @@ function update(){
  $('single').disabled=$('all').disabled=!ready||busy||!names.length||!!issue;
  $('all').textContent='બધાં કાર્ડ સાચવો ('+names.length+')';
  $('filename').textContent=names.length?filename(guest.value):'કાર્ડ સાચવવા માટે મહેમાનનું નામ લખો.';
- status(issue||(!hostColumns().flat().some(Boolean)?'આ પક્ષના નિમંત્રકનાં નામ ઉમેરો.':''));
+ status(issue||(!v('sibling')&&!hostColumns().flat().some(Boolean)?'આ પક્ષના નિમંત્રકનાં નામ ઉમેરો.':''));
  saved.side=v('side');
  saved.shared={};
  saved[saved.side]={guests:$('guests').value};
@@ -256,20 +259,23 @@ function render(name){
  draw(v('venue'),930,41,730,58,true,wine);
  draw(v('address'),1005,26,690,78);
  const columns=hostColumns();
- if(columns.flat().some(Boolean)){
+ const sibling=v('sibling');
+ if(sibling||columns.flat().some(Boolean)){
   draw(v('hostLabel'),1099,27,510,38,true,wine);
+  let size=25;
   if(columns.length===1){
-   draw(columns[0].filter(Boolean).join('\n'),1161,25,510,76);
+   draw(columns[0].filter(Boolean).join('\n'),1161,size,510,76);
   }else{
    ctx.font='500 22px Gujarati, system-ui, sans-serif';
    const widest=Math.max(1,...columns.flat().map(text=>ctx.measureText(text).width));
-   const size=22*Math.min(1,306/widest);
+   size=22*Math.min(1,306/widest);
    columns.forEach((column,index)=>{
     column.forEach((text,row)=>draw(text,1142+row*35,size,306,34,false,brown,403+307*index));
    });
   }
+  if(sibling)draw(sibling,1217,size,490,36);
  }
- draw(v('tag'),1224,25,470,38,false,wine);
+ draw(v('tag'),sibling?1261:1224,25,470,38,false,wine);
 }
 async function save(batch){
  if(busy)return;
